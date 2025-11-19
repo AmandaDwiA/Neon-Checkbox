@@ -1,0 +1,119 @@
+/* --- 1. Pemusatan Halaman Penuh --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a; /* Background gelap agar neon menonjol */
+    color: #fff; /* Warna teks default */
+    font-family: sans-serif;
+}
+
+/* Container untuk centering */
+.container {
+    height: 100%; /* mengisi tinggi body */
+    display: flex;
+    align-items: center; /*pusat vertikal */
+    justify-content: center; /*pusat horizontal */
+}
+
+/* --- 2. Styling Wrapper dan Teks --- */
+
+/* Wrapper untuk menampung kotak dan teks */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px; /* jarak antara kptak dan teks */
+    font-size: 1.5rem;
+    /* efek neon pada teks */
+    text-shadow: 0 0 5px #00ff00,
+                 0 0 10px #00ff00;
+}
+
+/* teks di samping checkbox */
+.checkbox-text {
+    transition: color 0.3s;
+}
+
+/* --- 3. Styling Checkbox --- */
+
+/* menyembunyikan checkbox bawaan browser */
+.check-input {
+    display: none;
+}
+
+/* styling kotak checkbox visual */
+.checkbox {
+    width: 25px;
+    height: 25px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    position: relative;
+    transition: 0.3s all;
+    /* Efek Neon (Box Shadow) */
+    box-shadow: 0 0 5px #00ff00, 
+                0 0 10px #00ff00,
+                0 0 15px #00ff00;
+}
+
+
+.checkbox:hover {
+    background: rgba(0, 255, 0, 0.1);
+}
+
+/* styling  tanda centang (svg path) */
+.svg-path {
+    width: 20px;
+    height: 20px;
+    stroke: #00ff00;
+    stroke-width: 30;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    transition: stroke-dashoffset 0.4s forwards;
+}
+
+/* styling efek riak (ripple) */
+.checkbox::before {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 0.4s ease-out;
+    background: #00ff00;
+    z-index: -1;
+    width: 40px;
+    height: 40px;
+}
+
+/* --- 4. Styling Saat dicentang (:checked) --- */
+
+/* menggunakan sibling selector dari input ke wrapper-nya, lalu ke elemen di dalamnya */
+
+/* Ketika input dicentang, terapkan styling ke kotak visual (.checkbox) */
+.check-input:checked + .checkbox-wrapper .checkbox {
+    background: #00ff00;
+    box-shadow: none;
+    border-color: #00ff00; /* perbarui warna stroke menjadi warna background gelap */
+}
+
+/* Animasi Riak */
+.check-input:checked + .checkbox-wrapper .checkbox::before {
+    transform: scale(1);
+    animation: ripple 0.5s forwards;
+}
+
+/* Keyrames untuk Animasi Riak */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
